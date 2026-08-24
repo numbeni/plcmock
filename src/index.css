@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Keyframe animations ===== */
+@keyframes menuIn {
+  from { opacity: 0; transform: scale(0.92) translateY(-6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ===== Dark theme (default) ===== */
+:root {
+  color-scheme: dark;
+  --ink-950: #03060f;
+  --ink-900: #060b1a;
+  --ink-850: #0a1226;
+  --ink-800: #0e1730;
+  --ink-750: #121d3d;
+  --ink-700: #172547;
+  --ink-600: #1f3160;
+  --ink-500: #2a4080;
+  --azure-50: #eaf3ff;
+  --azure-100: #cfe0ff;
+  --azure-200: #a3c2ff;
+  --azure-300: #6fa0ff;
+  --azure-400: #3d7df0;
+  --azure-500: #1d5fe0;
+  --azure-600: #1349b8;
+  --azure-700: #0f3790;
+  --azure-800: #0b2768;
+  --azure-900: #071944;
+  --text-primary: #ffffff;
+  --text-secondary: #cfe0ff;
+  --text-muted: rgba(207, 224, 255, 0.5);
+  --text-faint: rgba(207, 224, 255, 0.35);
+  --border-color: rgba(61, 125, 240, 0.1);
+  --border-hover: rgba(61, 125, 240, 0.3);
+  --field-bg: rgba(14, 23, 48, 0.6);
+  --field-border: rgba(61, 125, 240, 0.15);
+  --field-focus: rgba(61, 125, 240, 0.5);
+  --hover-bg: #172547;
+  --overlay-bg: rgba(3, 6, 15, 0.8);
+  --overlay-solid: #0a1226;
+  --badge-platform-bg: rgba(3, 6, 15, 0.75);
+  --badge-platform-text: #ffffff;
+  --menu-bg: rgba(14, 23, 48, 0.95);
+  --menu-border: rgba(61, 125, 240, 0.2);
+  --select-option-bg: #0e1730;
+  --image-overlay-from: rgba(3, 6, 15, 0.85);
+  --image-overlay-via: transparent;
+  --image-overlay-to: rgba(3, 6, 15, 0.1);
+  --card-bg: rgba(10, 18, 38, 0.8);
+  --panel-bg: rgba(10, 18, 38, 0.75);
+  --sidebar-bg: rgba(6, 11, 26, 0.95);
+  --header-bg: rgba(3, 6, 15, 0.9);
+  --stat-icon-bg: #172547;
+}
+
+/* ===== Light theme ===== */
+.light {
+  color-scheme: light;
+  --ink-950: #f8fafc;
+  --ink-900: #f1f5f9;
+  --ink-850: #ffffff;
+  --ink-800: #f1f5f9;
+  --ink-750: #e2e8f0;
+  --ink-700: #cbd5e1;
+  --ink-600: #94a3b8;
+  --ink-500: #64748b;
+  --azure-50: #eff6ff;
+  --azure-100: #1e293b;
+  --azure-200: #334155;
+  --azure-300: #1d5fe0;
+  --azure-400: #2563eb;
+  --azure-500: #1d5fe0;
+  --azure-600: #1e40af;
+  --azure-700: #1e3a8a;
+  --azure-800: #1e3a8a;
+  --azure-900: #172554;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: rgba(51, 65, 85, 0.55);
+  --text-faint: rgba(51, 65, 85, 0.4);
+  --border-color: rgba(148, 163, 184, 0.25);
+  --border-hover: rgba(37, 99, 235, 0.4);
+  --field-bg: #f1f5f9;
+  --field-border: rgba(148, 163, 184, 0.3);
+  --field-focus: rgba(37, 99, 235, 0.4);
+  --hover-bg: #e2e8f0;
+  --overlay-bg: rgba(248, 250, 252, 0.85);
+  --overlay-solid: #ffffff;
+  --badge-platform-bg: rgba(255, 255, 255, 0.85);
+  --badge-platform-text: #0f172a;
+  --menu-bg: rgba(255, 255, 255, 0.98);
+  --menu-border: rgba(148, 163, 184, 0.25);
+  --select-option-bg: #ffffff;
+  --image-overlay-from: rgba(15, 23, 42, 0.75);
+  --image-overlay-via: transparent;
+  --image-overlay-to: rgba(15, 23, 42, 0.05);
+  --card-bg: #ffffff;
+  --panel-bg: #ffffff;
+  --sidebar-bg: rgba(255, 255, 255, 0.95);
+  --header-bg: rgba(248, 250, 252, 0.9);
+  --stat-icon-bg: #e2e8f0;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+  background: var(--ink-950);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s, color 0.3s;
+}
+button, input, select, textarea { font-family: inherit; }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: var(--ink-900); }
+::-webkit-scrollbar-thumb { background: var(--ink-700); border-radius: 999px; border: 2px solid var(--ink-900); }
+
+@layer components {
+  .panel { @apply rounded-2xl border shadow-card; border-color: var(--border-color); background: var(--panel-bg); }
+  .field { @apply rounded-xl px-3 py-2.5 text-sm outline-none transition; border: 1px solid var(--field-border); background: var(--field-bg); color: var(--text-primary); }
+  .field::placeholder { color: var(--text-faint); }
+  .field:focus { border-color: var(--field-focus); box-shadow: 0 0 0 2px rgba(29, 95, 224, 0.2); }
+  .icon-button { @apply flex h-10 w-10 items-center justify-center rounded-xl border transition disabled:cursor-not-allowed disabled:opacity-30; border-color: var(--field-border); background: var(--field-bg); color: var(--text-secondary); }
+  .icon-button:hover { border-color: var(--border-hover); background: var(--hover-bg); color: var(--text-primary); }
+  .nav-link { @apply flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200; color: var(--text-secondary); }
+  .nav-link:hover { background: var(--hover-bg); color: var(--text-primary); }
+  .nav-link-active { @apply text-white shadow-glow; background: linear-gradient(to left, rgba(29, 95, 224, 0.3), rgba(61, 125, 240, 0.1)); color: var(--text-primary) !important; }
+  .game-card { @apply overflow-hidden rounded-[18px] border transition duration-300 hover:-translate-y-1 hover:shadow-glow; border-color: var(--border-color); background: var(--card-bg); }
+  .game-card:hover { border-color: var(--border-hover); }
+  .badge { @apply inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[10px] font-bold backdrop-blur-sm; }
+  .badge-platform { background: var(--badge-platform-bg); color: var(--badge-platform-text); }
+  .badge-active { @apply bg-emerald-500/90 text-emerald-950; }
+  .badge-inactive { @apply bg-slate-500/85 text-slate-100; }
+  .alphabet-button { @apply flex h-8 min-w-8 items-center justify-center rounded-lg px-2 text-xs font-bold transition; color: var(--text-muted); }
+  .alphabet-button:hover { background: var(--hover-bg); color: var(--text-primary); }
+  .alphabet-active { @apply bg-azure-500 text-white shadow-glow; }
+  .filter-pill { @apply rounded-lg border px-3 py-1.5 text-xs transition; border-color: var(--field-border); background: var(--field-bg); color: var(--text-muted); }
+  .filter-pill:hover { border-color: var(--border-hover); color: var(--text-primary); }
+  .filter-pill-active { border-color: rgba(29, 95, 224, 0.3) !important; background: rgba(29, 95, 224, 0.12) !important; color: var(--azure-400) !important; }
+  .pagination-number { @apply flex h-9 w-9 items-center justify-center rounded-lg text-xs font-bold transition; color: var(--text-muted); }
+  .pagination-number:hover { background: var(--hover-bg); color: var(--text-primary); }
+  .pagination-active { @apply bg-azure-500 text-white shadow-glow; }
+  .pagination-arrow { @apply flex h-9 w-9 items-center justify-center rounded-lg border transition disabled:cursor-not-allowed disabled:opacity-30; border-color: var(--field-border); background: var(--field-bg); color: var(--text-secondary); }
+  .pagination-arrow:hover { background: var(--hover-bg); color: var(--text-primary); }
+  .avatar { @apply flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-azure-400 to-azure-700 text-sm font-extrabold text-white; }
+  .card-action-button { @apply flex h-9 w-9 items-center justify-center rounded-xl border transition; border-color: var(--field-border); background: var(--field-bg); color: var(--text-secondary); }
+  .card-action-button:hover { border-color: var(--border-hover); background: var(--hover-bg); color: var(--text-primary); }
+  .card-action-active { border-color: var(--border-hover) !important; background: var(--hover-bg) !important; color: var(--text-primary) !important; }
+  .game-menu { @apply fixed z-50 w-52 overflow-hidden rounded-xl border p-1.5 shadow-2xl backdrop-blur-xl animate-menuIn; border-color: var(--menu-border); background: var(--menu-bg); }
+  .card-dropdown { @apply absolute left-3 top-14 z-50 w-52 max-h-[calc(100%_-_72px)] overflow-y-auto overflow-x-hidden rounded-xl border p-1.5 shadow-2xl backdrop-blur-xl; border-color: var(--menu-border); background: var(--menu-bg); }
+  .game-menu-item { @apply flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-right text-xs font-medium transition; color: var(--text-secondary); }
+  .game-menu-item:hover { background: var(--hover-bg); color: var(--text-primary); }
+  .game-menu-danger { @apply text-rose-400; }
+  .game-menu-danger:hover { background: rgba(244, 63, 94, 0.1) !important; color: #f43f5e !important; }
+  .theme-toggle { @apply flex h-10 w-10 items-center justify-center rounded-xl border transition; border-color: var(--field-border); background: var(--field-bg); color: var(--text-secondary); }
+  .theme-toggle:hover { border-color: var(--border-hover); background: var(--hover-bg); color: var(--text-primary); }
+}
+
+/* Light mode badge adjustments */
+.light .badge-active { @apply bg-emerald-500 text-white; }
+.light .badge-inactive { @apply bg-slate-400 text-white; }
+.light .alphabet-active { @apply text-white; }
+.light .pagination-active { @apply text-white; }
+.light .nav-link-active { color: #1e40af !important; }
+.light select option { background: var(--select-option-bg) !important; color: var(--text-primary) !important; }
+
+/* ===== Animation utilities ===== */
+.animate-menuIn { animation: menuIn 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
+.animate-fadeInUp { animation: fadeInUp 0.35s ease-out both; }
+.animate-fadeIn { animation: fadeIn 0.25s ease-out both; }
+.animate-scaleIn { animation: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Stagger animation for card grids */
+.grid > .game-card { animation: fadeInUp 0.4s ease-out both; }
+.grid > .game-card:nth-child(1) { animation-delay: 0.02s; }
+.grid > .game-card:nth-child(2) { animation-delay: 0.06s; }
+.grid > .game-card:nth-child(3) { animation-delay: 0.1s; }
+.grid > .game-card:nth-child(4) { animation-delay: 0.14s; }
+.grid > .game-card:nth-child(5) { animation-delay: 0.18s; }
+.grid > .game-card:nth-child(6) { animation-delay: 0.22s; }
+
+/* Modal entrance */
+.panel.animate-scaleIn { animation: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Loading skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, var(--ink-800) 25%, var(--ink-700) 50%, var(--ink-800) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Smooth focus ring */
+.field:focus-visible { outline: none; }
+
+/* Card image zoom on hover */
+.game-card img { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Menu item icon sizing */
+.game-menu-item svg { @apply h-4 w-4 shrink-0; }
+
+/* Responsive table improvements */
+@media (max-width: 640px) {
+  table { font-size: 0.75rem; }
+  th, td { padding: 0.5rem 0.75rem; }
+}
